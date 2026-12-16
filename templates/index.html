@@ -1,0 +1,520 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An Tâm Giám Sát — Hệ thống theo dõi vận động và cảnh báo té ngã tự động.">
+  <title>Hệ Thống Phát Hiện Té Ngã &amp; Cảnh Báo Tự Động</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="preload" href="{% static 'detector/css/style.css' %}" as="style">
+  <link rel="stylesheet" href="{% static 'detector/css/style.css' %}">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Thanh tiêu đề -->
+    <header class="topbar surface-card" id="appTopbar" role="banner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title-wrap">
+            <h1>Hệ Thống Phát Hiện Té Ngã</h1>
+            <span class="version-badge">Trực tuyến</span>
+          </div>
+          <p class="brand-subtitle">Giám sát tư thế đa nguồn &amp; cảnh báo té ngã thời gian thực</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="server-chip" id="serverChip" role="status" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <b>Hệ thống sẵn sàng</b>
+        </div>
+
+        <!-- Nút ẩn/hiện thanh bên phải (Theater Mode) -->
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm sidebar-toggle-btn"
+          id="toggleSidebarBtn"
+          aria-expanded="true"
+          aria-controls="sidePanel"
+          title="Thu gọn hoặc mở rộng bảng thông tin bên phải"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="15" y1="3" x2="15" y2="21"/>
+          </svg>
+          <span id="toggleSidebarLabel">Thu gọn bảng bên</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard" id="mainDashboard" role="main">
+      <!-- Cột trái: Khung hình giám sát & Bảng điều khiển -->
+      <section class="camera-card surface-card" id="cameraCard" aria-labelledby="stageHeading">
+        <div class="card-head" id="cameraCardHead">
+          <div class="card-head-title">
+            <h2 id="stageHeading">Màn hình giám sát trực tiếp</h2>
+            <p class="card-subtitle" id="stageSubtitle">Theo dõi tư thế qua camera cục bộ, điện thoại từ xa hoặc camera IP</p>
+          </div>
+          <div class="camera-tools" id="localCameraTools">
+            <div class="custom-select-wrap">
+              <select id="cameraSelect" aria-label="Chọn nguồn camera đầu vào">
+                <option value="">Camera mặc định</option>
+              </select>
+            </div>
+            <div class="custom-select-wrap">
+            <select id="fpsSelect" aria-label="Tốc độ xử lý khung hình">
+              <option value="167">6 FPS</option>
+              <option value="125">8 FPS</option>
+              <option value="83">12 FPS</option>
+              <option value="67">15 FPS</option>
+              <option value="50" selected>20 FPS</option>
+              <option value="40">25 FPS</option>
+              <option value="33">30 FPS</option>
+            </select>
+          </div>
+          </div>
+        </div>
+
+        <!-- Thanh chuyển đổi 3 chế độ kiểu Apple Segmented Control có thanh trượt -->
+        <div class="mode-switcher apple-segmented" id="modeSwitcher" role="tablist" aria-label="Chọn chế độ hoạt động">
+          <span class="mode-slider-thumb" id="modeSliderThumb" aria-hidden="true"></span>
+
+          <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="local">
+            <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="18" x2="12" y2="21"/>
+            </svg>
+            <span class="label-desktop">Webcam / Video</span>
+            <span class="label-mobile">Webcam</span>
+          </button>
+
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="phone">
+            <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            <span class="label-desktop">Phát Camera Điện thoại</span>
+            <span class="label-mobile">Phát ĐT</span>
+          </button>
+
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="remote">
+            <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 10l4.553-2.276A1 1 0 0 1 22 8.618v6.764a1 1 0 0 1-1.447.894L16 14v-4z"/>
+              <rect x="2" y="6" width="14" height="12" rx="2"/>
+            </svg>
+            <span class="label-desktop">Xem Điện thoại / RTSP</span>
+            <span class="label-mobile">Xem từ xa</span>
+          </button>
+        </div>
+
+        <!-- Khu vực cấu hình luồng Phát từ Điện thoại hoặc Dải Camera Xem từ xa -->
+        <div class="remote-bar panel-animate" id="remoteStreamBar" hidden>
+          <!-- Dùng cho chế độ Phát từ Điện thoại -->
+          <div class="phone-publish-fields" id="phonePublishFields">
+            <div class="stream-id-group">
+              <input
+                type="text"
+                id="streamIdInput"
+                class="clean-input"
+                value="phone_cam"
+                maxlength="48"
+                pattern="[a-zA-Z0-9_-]+"
+                placeholder="Mã phòng (VD: phong_ngu)"
+                aria-label="Mã phòng / định danh luồng camera"
+              >
+              <button type="button" id="copyInputStreamIdBtn" class="btn btn-ghost btn-sm" title="Sao chép mã phòng">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span class="label-desktop">Sao chép mã</span>
+                <span class="label-mobile">Sao chép</span>
+              </button>
+            </div>
+            <input
+              type="text"
+              id="streamLabelInput"
+              class="clean-input"
+              value="Camera Phòng Ngủ"
+              maxlength="64"
+              placeholder="Tên hiển thị (VD: Phòng ngủ bà)"
+              aria-label="Tên hiển thị luồng camera"
+            >
+          </div>
+
+          <!-- Dải ô Camera trực tuyến (chế độ Xem Điện thoại / RTSP) -->
+          <div class="remote-gallery-section" id="remoteGallerySection" hidden>
+            <div class="remote-gallery-head">
+              <div class="remote-gallery-title">
+                <span class="online-count-badge" id="onlineStreamCount">0 camera trực tuyến</span>
+                <span class="gallery-hint">Chọn một ô camera bên dưới để mở màn hình giám sát</span>
+              </div>
+              <div class="remote-gallery-actions">
+                <button type="button" id="openAddRtspModalBtn" class="btn btn-secondary btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  <span>Thêm RTSP</span>
+                </button>
+                <button type="button" id="refreshStreamsBtn" class="btn btn-ghost btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                  </svg>
+                  <span>Làm mới</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dải ô camera (render tự động từ /api/streams/) -->
+            <div class="camera-tile-strip" id="cameraTileStrip" role="listbox" aria-label="Danh sách camera trực tuyến"></div>
+
+            <!-- Select ẩn giữ nguyên để tương thích ngược hoàn toàn với camera.js -->
+            <div class="custom-select-wrap remote-select-wrap visually-hidden" id="remoteSelectWrap" hidden>
+              <select id="remoteStreamSelect" aria-hidden="true" tabindex="-1">
+                <option value="phone_cam">Điện thoại mặc định (phone_cam)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung hiển thị video -->
+        <div class="video-stage panel-animate" id="videoStage">
+          <video id="cameraVideo" autoplay muted playsinline></video>
+          <img id="remoteStreamImg" alt="Luồng camera giám sát trực tiếp từ xa" hidden>
+          <canvas id="poseCanvas" aria-hidden="true"></canvas>
+
+          <!-- Thanh điều khiển nổi trên khung hình -->
+          <div class="stage-overlay-bar" id="stageOverlayBar" hidden>
+            <div class="overlay-left-group">
+              <div class="live-room-pill" id="liveStreamBadge" hidden>
+                <span class="live-rec-dot" aria-hidden="true"></span>
+                <span class="live-label">LIVE</span>
+                <span class="room-divider" aria-hidden="true">•</span>
+                <span class="room-code"><strong id="overlayStreamId">phone_cam</strong></span>
+                <button type="button" class="overlay-mini-btn" id="copyStreamIdBtn" title="Sao chép mã phòng" aria-label="Sao chép mã phòng">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Nhãn chỉ số AI thu gọn (tự hiện khi thu gọn thanh bên phải) -->
+              <div class="compact-telemetry-pill" id="compactTelemetryPill" hidden>
+                <span id="compactStatusLabel">AN TOÀN</span>
+                <span class="room-divider" aria-hidden="true">•</span>
+                <strong id="compactProbLabel">0.0%</strong>
+              </div>
+            </div>
+
+            <div class="stage-quick-actions" id="stageQuickActions">
+              <button type="button" class="stage-glass-btn" id="closeRemoteStageBtn" title="Đóng khung xem, quay lại dải camera" hidden>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+                <span class="btn-short-text">Đóng luồng</span>
+              </button>
+
+              <button type="button" class="stage-glass-btn" id="switchCameraBtn" title="Đổi camera trước / sau" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
+                  <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="m18 22-3-3 3-3"/>
+                  <path d="m6 2 3 3-3 3"/>
+                </svg>
+                <span class="btn-short-text">Đổi cam</span>
+              </button>
+
+              <button type="button" class="stage-glass-btn" id="rotateStageBtn" title="Xoay ngang / Toàn màn hình">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" ry="2" transform="rotate(90 12 12)"/>
+                  <path d="M15 3h6v6"/>
+                  <path d="M21 3l-7 7"/>
+                </svg>
+                <span class="btn-short-text" id="rotateBtnLabel">Xoay ngang</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <div class="placeholder-box">
+              <div class="camera-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </div>
+              <h3 id="placeholderTitle">Chưa kết nối nguồn hình ảnh</h3>
+              <p id="placeholderDesc">Nhấn <b>Bật camera</b> để giám sát trực tiếp hoặc <b>Tải video lên</b> từ thiết bị của bạn.</p>
+            </div>
+          </div>
+
+          <div class="fall-flash" id="fallFlash" role="alert" aria-live="assertive" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>CẢNH BÁO: PHÁT HIỆN TÉ NGÃ</span>
+          </div>
+        </div>
+
+        <canvas id="captureCanvas" hidden aria-hidden="true"></canvas>
+
+        <!-- Thanh công cụ dưới cùng -->
+        <div class="controls" id="controlsBar" role="toolbar" aria-label="Bảng điều khiển giám sát">
+          <div class="controls-left">
+            <button class="btn btn-primary" id="startButton" type="button">
+              <span class="btn-label">Bật camera</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <button class="btn btn-secondary" id="uploadButton" type="button" aria-label="Tải video từ thiết bị">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Tải video lên</span>
+            </button>
+            <input id="videoFileInput" class="visually-hidden" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" aria-hidden="true" tabindex="-1">
+
+            <button class="btn btn-ghost" id="stopButton" type="button" disabled>Dừng</button>
+            <button class="btn btn-ghost" id="resetButton" type="button">Đặt lại</button>
+          </div>
+
+          <!-- Tách riêng 3 công tắc thông báo: Âm báo, Zalo Bot, Gmail -->
+          <div class="toggles-group" id="togglesGroup">
+            <label class="switch-pill" for="soundToggle" title="Bật/Tắt chuông báo động trên trình duyệt">
+              <input type="checkbox" id="soundToggle" checked>
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-text">Âm báo</span>
+            </label>
+
+            <label class="switch-pill zalo-pill" for="zaloToggle" title="Bật/Tắt tự động gửi cảnh báo qua Zalo Bot">
+              <input type="checkbox" id="zaloToggle" checked>
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-text">Zalo Bot</span>
+            </label>
+
+            <label class="switch-pill email-pill" for="emailToggle" title="Bật/Tắt tự động gửi cảnh báo qua Gmail">
+              <input type="checkbox" id="emailToggle">
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-text">Gmail</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cột phải: Trạng thái tổng hợp, Kênh cảnh báo (Zalo & Gmail) & Lịch sử -->
+      <aside class="side-panel" id="sidePanel" aria-label="Thông tin theo dõi và lịch sử">
+        <section class="status-card surface-card status-idle" id="statusCard">
+          <div class="status-header">
+            <span class="section-label">Trạng thái theo dõi</span>
+            <span class="status-pill-tag" id="deviceText">Đang khởi tạo</span>
+          </div>
+
+          <div class="status-row">
+            <div class="status-orb" aria-hidden="true">
+              <div class="orb-core"></div>
+              <div class="orb-ring"></div>
+            </div>
+            <div class="status-meta" aria-live="polite" aria-atomic="true">
+              <h2 id="statusText">CHỜ DỮ LIỆU</h2>
+              <p id="statusDescription">Hệ thống sẵn sàng khởi động.</p>
+            </div>
+          </div>
+
+          <div class="probability-block">
+            <div class="metric-label">
+              <span>Mức độ rủi ro té ngã</span>
+              <b id="probabilityText">0.0%</b>
+            </div>
+            <div class="probability-track" aria-hidden="true">
+              <div id="probabilityFill"></div>
+              <i id="thresholdMark"></i>
+            </div>
+            <div class="threshold-label">
+              <span>Ngưỡng cảnh báo</span>
+              <span id="thresholdText">45.77%</span>
+            </div>
+          </div>
+
+          <div class="inline-metrics">
+            <div class="inline-metric-item">
+              <span class="inline-metric-title">Số lần phát hiện</span>
+              <strong id="fallCount">0</strong>
+            </div>
+            <div class="inline-metric-divider" aria-hidden="true"></div>
+            <div class="inline-metric-item">
+              <span class="inline-metric-title">Tốc độ xử lý</span>
+              <strong><b id="fpsValue">—</b> <em>FPS</em></strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Khối cấu hình tách biệt Zalo Bot & Gmail -->
+        <section class="email-config-card surface-card" id="emailConfigCard" aria-labelledby="alertChannelHeading">
+          <div class="email-config-head">
+            <div>
+              <h3 id="alertChannelHeading">Kênh thông báo sự cố</h3>
+              <p class="card-subtitle">Bật/tắt độc lập từng kênh nhận ảnh cảnh báo</p>
+            </div>
+          </div>
+
+          <!-- Kênh 1: Zalo Bot -->
+          <div class="channel-box" id="zaloChannelBox">
+            <div class="channel-box-top">
+              <div class="channel-title">
+                <span class="channel-badge zalo">Zalo Bot</span>
+                <span class="email-status-badge active" id="zaloStatusBadge">Đang bật</span>
+              </div>
+              <button type="button" id="testZaloButton" class="btn btn-secondary btn-sm" title="Gửi tin nhắn kiểm tra qua Zalo Bot">
+                Gửi thử Zalo
+              </button>
+            </div>
+            <p class="email-hint" id="zaloHintText">Tự động đẩy tin nhắn kèm ảnh chụp tới danh sách người đăng ký Bot.</p>
+          </div>
+
+          <!-- Kênh 2: Gmail -->
+          <div class="channel-box" id="gmailChannelBox">
+            <div class="channel-box-top">
+              <div class="channel-title">
+                <span class="channel-badge gmail">Gmail</span>
+                <span class="email-status-badge" id="emailStatusBadge">Đang tắt</span>
+              </div>
+              <button type="button" id="testEmailButton" class="btn btn-secondary btn-sm" title="Gửi email kiểm tra kết nối">
+                Gửi thử Gmail
+              </button>
+            </div>
+            <div class="email-input-row">
+              <input
+                type="email"
+                id="recipientEmailInput"
+                class="clean-input"
+                placeholder="Nhập địa chỉ Gmail người nhận..."
+                aria-label="Địa chỉ email nhận cảnh báo"
+              >
+            </div>
+            <p class="email-hint" id="emailHintText">Bật công tắc <b>Gmail</b> để gửi báo cáo ảnh sự cố qua thư điện tử.</p>
+          </div>
+        </section>
+
+        <section class="events-card surface-card" aria-labelledby="logHeading">
+          <div class="events-head">
+            <div>
+              <h3 id="logHeading">Lịch sử sự cố &amp; Nhật ký</h3>
+            </div>
+            <div class="events-head-actions">
+              <button id="exportCsvButton" class="text-action-btn" type="button" title="Tải xuống tệp CSV lịch sử sự cố">Xuất CSV</button>
+              <button id="clearLogButton" class="text-action-btn" type="button" aria-label="Xóa toàn bộ lịch sử sự kiện">Xóa lịch sử</button>
+            </div>
+          </div>
+
+          <div class="event-list" id="eventList" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="empty-log">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 14 14"/>
+              </svg>
+              <span>Chưa có sự cố nào được ghi nhận.</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="clean-footer" id="cleanFooter" role="contentinfo">
+      <span>Hệ Thống Phát Hiện Té Ngã - Giám sát đa thiết bị &amp; cảnh báo tự động 24/7.</span>
+      <span id="sessionLabel" class="session-label">Phiên: —</span>
+    </footer>
+  </div>
+
+  <!-- Khung thông báo Toast nổi kiểu iOS -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Cửa sổ xem chi tiết ảnh khoảnh khắc té ngã -->
+  <div class="snapshot-modal" id="snapshotModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="snapshot-modal-backdrop" id="modalBackdrop"></div>
+    <div class="snapshot-modal-dialog surface-card">
+      <div class="snapshot-modal-head">
+        <div>
+          <h3 id="modalTitle">Chi tiết khoảnh khắc sự cố</h3>
+          <p class="card-subtitle">Ảnh chụp tại thời điểm hệ thống phát hiện té ngã</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+      <div class="snapshot-modal-body">
+        <img id="modalImage" alt="Ảnh chụp khoảnh khắc phát hiện té ngã">
+        <div class="snapshot-meta-grid" id="modalMetaGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal thêm nhanh Camera IP / RTSP trực tiếp trên giao diện -->
+  <div class="snapshot-modal" id="addRtspModal" role="dialog" aria-modal="true" aria-labelledby="addRtspTitle" hidden>
+    <div class="snapshot-modal-backdrop" id="addRtspBackdrop"></div>
+    <div class="snapshot-modal-dialog surface-card modal-dialog-sm">
+      <div class="snapshot-modal-head">
+        <div>
+          <h3 id="addRtspTitle">Thêm Camera IP (RTSP)</h3>
+          <p class="card-subtitle">Kết nối luồng camera giám sát 24/7 qua API hệ thống</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeAddRtspBtn" aria-label="Đóng">✕</button>
+      </div>
+      <form id="addRtspForm" class="snapshot-modal-body rtsp-form">
+        <div class="form-field">
+          <label for="newRtspId" class="field-label">Mã luồng (không dấu, không khoảng trắng)</label>
+          <input
+            type="text"
+            id="newRtspId"
+            class="clean-input"
+            pattern="[a-zA-Z0-9_-]+"
+            title="Chỉ nhập chữ cái không dấu, số, gạch dưới (_) hoặc gạch ngang (-)"
+            placeholder="VD: imou_phong_khach"
+            required
+          >
+        </div>
+        <div class="form-field">
+          <label for="newRtspLabel" class="field-label">Tên hiển thị</label>
+          <input type="text" id="newRtspLabel" class="clean-input" placeholder="VD: Camera Phòng Khách" required>
+        </div>
+        <div class="form-field">
+          <label for="newRtspUrl" class="field-label">Đường dẫn RTSP</label>
+          <input
+            type="text"
+            id="newRtspUrl"
+            class="clean-input"
+            placeholder="rtsp://admin:pass@192.168.0.120:554/cam/realmonitor?channel=1&subtype=1"
+            required
+          >
+        </div>
+        <div class="modal-form-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelAddRtspBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary btn-sm">Lưu &amp; Kết nối</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{% static 'detector/js/camera.js' %}" defer></script>
+</body>
+</html>

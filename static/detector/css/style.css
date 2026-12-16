@@ -1,0 +1,2811 @@
+:root {
+  /* Bảng màu nền sáng khúc xạ ánh sáng cho Apple Light Liquid Glass */
+  --bg-canvas: #eef3fa;
+  --apple-blue: #007aff;
+  --apple-blue-deep: #0062cc;
+  --apple-indigo: #5856d6;
+  --apple-mint: #30b0c7;
+  --zalo-blue: #0068ff;
+  --gmail-red: #ea4335;
+
+  /* Regular Liquid Glass — dùng cho các thẻ chính (Card, Topbar, Modal) */
+  --glass-regular: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.80) 0%,
+    rgba(255, 255, 255, 0.48) 52%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  --glass-regular-hover: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.56) 52%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+
+  /* Thin Liquid Glass — dùng cho nút phụ, ô nhập liệu, pill, chip */
+  --glass-thin: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.40) 100%
+  );
+
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-subtle: rgba(15, 23, 42, 0.08);
+  --glass-rim: rgba(255, 255, 255, 0.98);
+
+  --glass-specular:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.04),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.55);
+
+  --glass-shadow:
+    0 20px 44px -16px rgba(15, 23, 42, 0.11),
+    0 4px 14px -3px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  --glass-shadow-hover:
+    0 26px 52px -16px rgba(15, 23, 42, 0.15),
+    0 8px 20px -4px rgba(0, 122, 255, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+
+  --blur-regular: 28px;
+  --blur-thin: 16px;
+  --sat-glass: 195%;
+
+  /* Hệ thống chữ & màu trạng thái Apple */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
+
+  --safe-green: #248a3d;
+  --safe-bright: #34c759;
+  --safe-glass: rgba(52, 199, 89, 0.14);
+  --safe-border: rgba(52, 199, 89, 0.35);
+
+  --rest-sky: #0284c7;
+  --rest-deep: #0369a1;
+  --rest-bright: #38bdf8;
+
+  --warn-amber: #ff9f0a;
+  --warn-deep: #b45309;
+  --danger-red: #ff3b30;
+  --danger-deep: #d70015;
+  --danger-glass: rgba(255, 59, 48, 0.12);
+  --danger-border: rgba(255, 59, 48, 0.34);
+
+  /* Spring Physics Timings */
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.25, 1.05, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 8% 6%, rgba(0, 122, 255, 0.18) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(88, 86, 214, 0.15) 0px, transparent 46%),
+    radial-gradient(at 84% 90%, rgba(48, 176, 199, 0.16) 0px, transparent 50%),
+    radial-gradient(at 14% 88%, rgba(52, 199, 89, 0.11) 0px, transparent 45%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Các khối ánh sáng khúc xạ trôi nhẹ phía sau lớp kính */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  animation: liquidDrift 20s var(--ease-liquid) infinite alternate;
+}
+
+body::before {
+  width: 480px;
+  height: 480px;
+  top: -80px;
+  left: 12%;
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.22) 0%, rgba(0, 122, 255, 0) 70%);
+}
+
+body::after {
+  width: 520px;
+  height: 520px;
+  bottom: -100px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(88, 86, 214, 0.18) 0%, rgba(88, 86, 214, 0) 70%);
+  animation-delay: -9s;
+}
+
+@keyframes liquidDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(36px, 28px, 0) scale(1.06); }
+  100% { transform: translate3d(-24px, -20px, 0) scale(0.95); }
+}
+
+.app-shell {
+  width: min(1440px, 94vw);
+  margin: 0 auto;
+  padding: 20px 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.label-mobile {
+  display: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.camera-tile:focus-visible {
+  outline: 2.5px solid var(--apple-blue);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Vật liệu Apple Light Liquid Glass (.surface-card)
+   ========================================================================== */
+.surface-card {
+  position: relative;
+  background: var(--glass-regular);
+  backdrop-filter: blur(var(--blur-regular)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-regular)) saturate(var(--sat-glass));
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  isolation: isolate;
+  transition:
+    transform 0.4s var(--ease-liquid),
+    background 0.35s var(--ease-liquid),
+    box-shadow 0.4s var(--ease-liquid);
+}
+
+/* Viền sáng khúc xạ dọc mép trên-trái (Rim Light) */
+.surface-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--glass-rim) 0%,
+    rgba(255, 255, 255, 0.5) 28%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Header / Topbar & Nút thu gọn bảng bên (Theater Mode)
+   ========================================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 12px 20px;
+  border-radius: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-info {
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: linear-gradient(155deg, #2997ff 0%, #007aff 100%);
+  color: #ffffff;
+  box-shadow:
+    0 6px 16px -3px rgba(0, 122, 255, 0.42),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+}
+
+.brand-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand h1 {
+  font-size: 18.5px;
+  font-weight: 700;
+  letter-spacing: -0.35px;
+  color: var(--text-primary);
+}
+
+.version-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, 0.15);
+  color: var(--safe-green);
+  border: 1px solid rgba(52, 199, 89, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 1px;
+  font-weight: 500;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.server-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--glass-thin);
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.05);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warn-amber);
+  box-shadow: 0 0 8px rgba(255, 159, 10, 0.6);
+  flex-shrink: 0;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+.server-chip.ready {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(52, 199, 89, 0.14));
+  border-color: rgba(52, 199, 89, 0.35);
+  color: var(--safe-green);
+}
+.server-chip.ready .pulse-dot {
+  background: var(--safe-bright);
+  box-shadow: 0 0 9px rgba(52, 199, 89, 0.65);
+}
+
+.server-chip.error {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 59, 48, 0.14));
+  border-color: var(--danger-border);
+  color: var(--danger-deep);
+}
+.server-chip.error .pulse-dot {
+  background: var(--danger-red);
+  box-shadow: 0 0 9px rgba(255, 59, 48, 0.65);
+}
+
+.sidebar-toggle-btn {
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+.sidebar-toggle-btn[aria-expanded="false"] {
+  background: linear-gradient(160deg, rgba(0, 122, 255, 0.15), rgba(0, 122, 255, 0.07));
+  border-color: rgba(0, 122, 255, 0.34);
+  color: var(--apple-blue-deep);
+}
+
+.sidebar-toggle-btn svg {
+  transition: transform 0.3s var(--ease-liquid);
+}
+
+.sidebar-toggle-btn[aria-expanded="false"] svg {
+  transform: scaleX(-1);
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.65; }
+}
+
+/* ==========================================================================
+   Bố cục Dashboard 2 cột & Trạng thái thu gọn bảng bên
+   ========================================================================== */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(355px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dashboard.sidebar-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dashboard.sidebar-collapsed .side-panel {
+  display: none !important;
+}
+
+.dashboard.sidebar-collapsed .video-stage {
+  max-height: 76dvh;
+}
+
+.camera-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.card-head > div:first-child {
+  min-width: 0;
+}
+
+.card-head h2 {
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.camera-tools {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.camera-tools[hidden] {
+  display: none !important;
+}
+
+.custom-select-wrap {
+  min-width: 0;
+}
+
+/* Dropdown kính mỏng */
+.custom-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(255, 255, 255, 0.62);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.35)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0 0, right 10px center;
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.05);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7.5px 30px 7.5px 13px;
+  border-radius: 12px;
+  cursor: pointer;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  transition: all 0.25s var(--ease-liquid);
+}
+
+.custom-select-wrap select:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   Thanh chuyển đổi 3 chế độ kiểu Apple Liquid Glass Segmented Control
+   ========================================================================== */
+.mode-switcher,
+.mode-switcher.apple-segmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.06);
+  isolation: isolate;
+}
+
+/* Viên thuốc kính trượt mượt giữa các tab */
+.mode-slider-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: calc((100% - 8px) / 3);
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.84) 100%
+  );
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 4px 12px -2px rgba(15, 23, 42, 0.10),
+    0 1px 3px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 #ffffff;
+  transform: translate3d(4px, 0, 0);
+  transition:
+    transform 0.38s var(--ease-spring),
+    width 0.38s var(--ease-spring);
+  will-change: transform, width;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mode-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  min-width: 0;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.24s ease,
+    transform 0.16s var(--ease-liquid);
+}
+
+.mode-tab .tab-icon {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  transition: color 0.24s ease, transform 0.24s var(--ease-bounce);
+}
+
+.mode-tab:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+.mode-tab:hover:not(.active) .tab-icon {
+  color: var(--text-secondary);
+}
+
+.mode-tab:active {
+  transform: scale(0.97);
+}
+
+.mode-tab.active {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.mode-tab.active .tab-icon {
+  color: var(--apple-blue);
+  transform: scale(1.06);
+}
+
+/* Hiệu ứng hiện nội dung nhẹ nhàng khi đổi tab hoặc mở khung xem */
+.panel-animate:not([hidden]) {
+  animation: appleFadeSlide 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes appleFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Khu vực cấu hình Phát từ Điện thoại & Dải ô Camera trực tuyến (Remote)
+   ========================================================================== */
+.remote-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--glass-thin);
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.remote-bar[hidden],
+.phone-publish-fields[hidden],
+.remote-gallery-section[hidden],
+.remote-select-wrap[hidden],
+.clean-input[hidden] {
+  display: none !important;
+}
+
+.phone-publish-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.stream-id-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.phone-publish-fields > #streamLabelInput {
+  flex: 1 1 220px;
+}
+
+/* Dải ô Camera trực tuyến */
+.remote-gallery-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.remote-gallery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.remote-gallery-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.online-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--apple-blue-deep);
+  border: 1px solid rgba(0, 122, 255, 0.24);
+  font-weight: 700;
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.gallery-hint {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.remote-gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.camera-tile-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.camera-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 0.24s var(--ease-bounce),
+    border-color 0.22s ease,
+    box-shadow 0.24s var(--ease-liquid),
+    background 0.22s ease;
+}
+
+.camera-tile:hover {
+  border-color: rgba(0, 122, 255, 0.48);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 10px 22px -6px rgba(0, 122, 255, 0.16);
+}
+
+.camera-tile:active {
+  transform: scale(0.98);
+}
+
+.camera-tile.active {
+  border-color: var(--apple-blue);
+  background: linear-gradient(145deg, rgba(239, 246, 255, 0.96), rgba(255, 255, 255, 0.92));
+  box-shadow:
+    0 0 0 3px rgba(0, 122, 255, 0.16),
+    0 10px 22px -6px rgba(0, 122, 255, 0.20);
+}
+
+.camera-tile.is-offline {
+  opacity: 0.72;
+}
+
+/* Cảnh báo nổi bật trực tiếp trên ô Camera khi luồng chạy ngầm phát hiện té ngã / xác minh */
+.camera-tile.is-alert-fall {
+  border-color: rgba(255, 59, 48, 0.84);
+  background: linear-gradient(145deg, rgba(255, 236, 236, 0.96), rgba(255, 255, 255, 0.90));
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.16), 0 8px 20px -6px rgba(255, 59, 48, 0.24);
+  animation: tileAlertPulse 1.15s var(--ease-liquid) infinite alternate;
+}
+
+.camera-tile.is-alert-suspected {
+  border-color: rgba(255, 159, 10, 0.80);
+  background: linear-gradient(145deg, rgba(255, 248, 232, 0.96), rgba(255, 255, 255, 0.90));
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.14);
+}
+
+@keyframes tileAlertPulse {
+  0% { box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.14), 0 6px 16px -4px rgba(255, 59, 48, 0.18); }
+  100% { box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.28), 0 10px 24px -4px rgba(255, 59, 48, 0.30); }
+}
+
+.camera-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.camera-tile-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tile-delete-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 59, 48, 0.22);
+  background: rgba(255, 59, 48, 0.08);
+  color: var(--danger-deep);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s var(--ease-bounce);
+}
+
+.tile-delete-btn:hover {
+  background: rgba(255, 59, 48, 0.20);
+  transform: scale(1.08);
+}
+
+.tile-kind-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 2.5px 8px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text-secondary);
+}
+
+.tile-kind-tag.rtsp {
+  background: rgba(88, 86, 214, 0.12);
+  color: var(--apple-indigo);
+}
+
+.tile-kind-tag.phone {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--apple-blue-deep);
+}
+
+.tile-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--safe-green);
+}
+
+.tile-status-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--safe-bright);
+  box-shadow: 0 0 7px rgba(52, 199, 89, 0.65);
+}
+
+.tile-status-dot.offline {
+  color: var(--text-tertiary);
+}
+
+.tile-status-dot.offline::before {
+  background: #94a3b8;
+  box-shadow: none;
+}
+
+.tile-status-dot.alert-fall {
+  color: var(--danger-deep);
+}
+
+.tile-status-dot.alert-fall::before {
+  background: var(--danger-red);
+  box-shadow: 0 0 8px rgba(255, 59, 48, 0.78);
+}
+
+.tile-status-dot.alert-suspected {
+  color: var(--warn-deep);
+}
+
+.tile-status-dot.alert-suspected::before {
+  background: var(--warn-amber);
+  box-shadow: 0 0 8px rgba(255, 159, 10, 0.72);
+}
+
+.camera-tile-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camera-tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.camera-tile-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camera-tile-cta {
+  font-weight: 700;
+  color: var(--apple-blue);
+  white-space: nowrap;
+}
+
+.camera-tile-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px dashed rgba(100, 116, 139, 0.35);
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Khung hình Video / Camera Stage & Thanh điều khiển nổi (Overlay Bar)
+   ========================================================================== */
+.video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1120;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 2px 10px rgba(15, 23, 42, 0.12),
+    0 4px 16px -4px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.35s var(--ease-liquid), box-shadow 0.35s var(--ease-liquid);
+}
+
+.video-stage[hidden] {
+  display: none !important;
+}
+
+video, #remoteStreamImg, #poseCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+video[hidden], #remoteStreamImg[hidden] {
+  display: none !important;
+}
+
+#poseCanvas {
+  pointer-events: none;
+}
+
+/* Lật gương đồng bộ video & khung xương khi dùng camera trước */
+.video-stage.is-mirrored #cameraVideo,
+.video-stage.is-mirrored #poseCanvas {
+  transform: scaleX(-1);
+}
+
+/* Thanh điều khiển nổi trên khung hình */
+.stage-overlay-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.stage-overlay-bar[hidden] {
+  display: none !important;
+}
+
+.overlay-left-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.live-room-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(16px) saturate(185%);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.live-room-pill[hidden],
+.compact-telemetry-pill[hidden] {
+  display: none !important;
+}
+
+/* Nhãn chỉ số AI thu gọn khi ẩn thanh bên phải (4 trạng thái FSM) */
+.compact-telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.74);
+  backdrop-filter: blur(16px) saturate(185%);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  pointer-events: auto;
+  white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.compact-telemetry-pill.is-normal #compactStatusLabel {
+  color: #4ade80;
+}
+
+.compact-telemetry-pill.is-resting #compactStatusLabel {
+  color: #7dd3fc;
+}
+
+.compact-telemetry-pill.is-suspected {
+  background: rgba(180, 83, 9, 0.88);
+  border-color: rgba(253, 224, 71, 0.55);
+}
+
+.compact-telemetry-pill.is-fall {
+  background: rgba(215, 0, 21, 0.88);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.live-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 8px #ff3b30;
+  flex-shrink: 0;
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+.live-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  color: #ff6961;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.room-divider {
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.room-code {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-code strong {
+  color: #38bdf8;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.overlay-mini-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s var(--ease-bounce);
+}
+
+.overlay-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.08);
+}
+
+.stage-quick-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.stage-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(16px) saturate(185%);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s var(--ease-bounce);
+}
+
+.stage-glass-btn[hidden] {
+  display: none !important;
+}
+
+.stage-glass-btn:hover {
+  background: rgba(15, 23, 42, 0.88);
+  transform: translateY(-1px);
+}
+
+.stage-glass-btn:active {
+  transform: scale(0.94);
+}
+
+/* Màn hình chờ kính mờ sáng */
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(0, 122, 255, 0.14), transparent 55%),
+    radial-gradient(circle at 78% 75%, rgba(88, 86, 214, 0.12), transparent 55%),
+    linear-gradient(180deg, rgba(244, 248, 255, 0.96) 0%, rgba(235, 242, 252, 0.96) 100%);
+}
+
+.camera-placeholder.hidden {
+  display: none !important;
+}
+
+.placeholder-box {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  padding: 26px 32px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 1px #ffffff,
+    0 16px 36px -12px rgba(15, 23, 42, 0.12);
+  text-align: center;
+  max-width: 390px;
+}
+
+.camera-icon {
+  color: var(--apple-blue);
+  margin-bottom: 12px;
+  display: inline-flex;
+  padding: 13px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(0, 122, 255, 0.16), rgba(0, 122, 255, 0.06));
+  border: 1px solid rgba(0, 122, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.placeholder-box h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.placeholder-box p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.placeholder-box b {
+  color: var(--apple-blue);
+  font-weight: 600;
+}
+
+/* Dải cảnh báo kính đỏ & viền khung hình theo trạng thái */
+.fall-flash {
+  display: none;
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: linear-gradient(160deg, rgba(255, 59, 48, 0.90), rgba(215, 0, 21, 0.84));
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 28px rgba(255, 59, 48, 0.42),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.6);
+  z-index: 12;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.stage-overlay-bar:not([hidden]) ~ .fall-flash {
+  top: 58px;
+}
+
+.fall-flash.visible {
+  display: inline-flex;
+  animation: liquidAlertPulse 0.85s var(--ease-liquid) infinite alternate;
+}
+
+.video-stage.suspected {
+  border-color: rgba(255, 159, 10, 0.88);
+  box-shadow: 0 0 0 4px rgba(255, 159, 10, 0.22), 0 12px 28px rgba(255, 159, 10, 0.16);
+}
+
+.video-stage.fall {
+  border-color: rgba(255, 59, 48, 0.85);
+  box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.22), 0 12px 32px rgba(255, 59, 48, 0.2);
+}
+
+@keyframes liquidAlertPulse {
+  0% { transform: translate3d(-50%, 0, 0) scale(0.97); }
+  100% { transform: translate3d(-50%, 0, 0) scale(1.03); }
+}
+
+/* ==========================================================================
+   Thanh điều khiển & Nút bấm Liquid Glass
+   ========================================================================== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.controls-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8.5px 16px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.28s var(--ease-bounce),
+    box-shadow 0.28s var(--ease-liquid),
+    background 0.25s var(--ease-liquid);
+}
+
+.btn[hidden] {
+  display: none !important;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: 0.1s;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2997ff 0%, #0071e3 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 6px 18px -3px rgba(0, 113, 227, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3ea3ff 0%, #007aff 100%);
+  box-shadow:
+    0 10px 24px -3px rgba(0, 122, 255, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
+}
+
+.btn-secondary {
+  background: linear-gradient(160deg, rgba(0, 122, 255, 0.14), rgba(0, 122, 255, 0.06));
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  color: var(--apple-blue-deep);
+  border: 1px solid rgba(0, 122, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 10px rgba(0, 122, 255, 0.08);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(160deg, rgba(0, 122, 255, 0.22), rgba(0, 122, 255, 0.10));
+  border-color: rgba(0, 122, 255, 0.42);
+}
+
+.btn-ghost {
+  background: var(--glass-thin);
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+
+/* Spinner Loading */
+.btn-spinner { display: none; }
+.btn.is-loading { cursor: wait; pointer-events: none; }
+.btn.is-loading .btn-label { visibility: hidden; }
+.btn.is-loading .btn-spinner {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 3 Công tắc độc lập kiểu iOS Liquid Switch (Âm báo, Zalo Bot, Gmail) */
+.toggles-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--glass-thin);
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.25s var(--ease-liquid);
+}
+
+.switch-pill:hover {
+  background: rgba(255, 255, 255, 0.84);
+  transform: translateY(-1px);
+}
+
+.switch-pill input { display: none; }
+
+.toggle-slider {
+  width: 34px;
+  height: 20px;
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+  transition: background 0.3s var(--ease-liquid);
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+  transition: transform 0.32s var(--ease-bounce), width 0.2s ease;
+}
+
+.switch-pill input:checked + .toggle-slider {
+  background: var(--safe-bright);
+}
+
+.zalo-pill input:checked + .toggle-slider {
+  background: var(--zalo-blue);
+}
+
+.email-pill input:checked + .toggle-slider {
+  background: var(--gmail-red);
+}
+
+.switch-pill input:checked + .toggle-slider::before {
+  transform: translate3d(14px, 0, 0);
+}
+
+.toggle-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Cột phải (Side Panel)
+   ========================================================================== */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+/* Thẻ 1: Trạng thái & Chỉ số hợp nhất */
+.status-card {
+  padding: 20px;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.status-pill-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 2.5px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-meta {
+  min-width: 0;
+}
+
+.status-orb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(15, 23, 42, 0.06);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.35s var(--ease-liquid);
+}
+
+.orb-core {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #94a3b8;
+  transition: all 0.35s var(--ease-liquid);
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+}
+
+.status-row h2 {
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  color: var(--text-primary);
+}
+
+.status-row p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Trạng thái 1: Bình thường */
+.status-normal .status-orb {
+  background: linear-gradient(155deg, rgba(52, 199, 89, 0.2), rgba(255, 255, 255, 0.8));
+}
+.status-normal .orb-core {
+  background: var(--safe-bright);
+  box-shadow: 0 0 14px rgba(52, 199, 89, 0.55);
+}
+.status-normal .status-row h2 { color: var(--safe-green); }
+
+/* Trạng thái 2: Nghỉ ngơi / Nằm ngủ có kiểm soát (LYING_CONTROLLED) */
+.status-resting {
+  background: linear-gradient(
+    155deg,
+    rgba(224, 242, 254, 0.86) 0%,
+    rgba(255, 255, 255, 0.66) 100%
+  );
+  border-color: rgba(56, 189, 248, 0.42);
+}
+.status-resting .status-orb {
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.24), rgba(255, 255, 255, 0.85));
+}
+.status-resting .orb-core {
+  background: var(--rest-sky);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+.status-resting .status-row h2 { color: var(--rest-deep); }
+
+/* Trạng thái 3: Đang xác minh tư thế hậu va chạm (SUSPECTED_FALL) */
+.status-suspected {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 247, 230, 0.90) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  border-color: rgba(255, 159, 10, 0.45);
+}
+.status-suspected .status-orb {
+  background: linear-gradient(155deg, rgba(255, 159, 10, 0.24), rgba(255, 255, 255, 0.85));
+}
+.status-suspected .orb-core {
+  background: var(--warn-amber);
+  box-shadow: 0 0 14px rgba(255, 159, 10, 0.62);
+}
+.status-suspected .status-row h2 { color: var(--warn-deep); }
+
+/* Trạng thái 4: Xác nhận té ngã (CONFIRMED_FALL) */
+.status-fall {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 235, 235, 0.88) 0%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  border-color: rgba(255, 59, 48, 0.42);
+}
+.status-fall .status-orb {
+  background: linear-gradient(155deg, rgba(255, 59, 48, 0.22), rgba(255, 255, 255, 0.85));
+}
+.status-fall .orb-core {
+  background: var(--danger-red);
+  box-shadow: 0 0 16px rgba(255, 59, 48, 0.65);
+}
+.status-fall .status-row h2 { color: var(--danger-deep); }
+
+/* Thanh đo mức độ rủi ro */
+.probability-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.metric-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.metric-label b {
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.probability-track {
+  position: relative;
+  height: 9px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.1);
+  overflow: visible;
+}
+
+#probabilityFill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--safe-bright);
+  transition: width 0.28s var(--ease-liquid), background 0.3s ease;
+}
+
+#thresholdMark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2.5px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+
+.threshold-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hàng chỉ số kính mỏng bên trong Status Card */
+.inline-metrics {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 11px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.inline-metric-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inline-metric-title {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.inline-metric-item strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.inline-metric-item strong em {
+  font-size: 11.5px;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--text-tertiary);
+}
+
+.inline-metric-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(15, 23, 42, 0.08);
+  margin: 0 14px;
+}
+
+/* ==========================================================================
+   Thẻ 2: Kênh thông báo sự cố (Zalo Bot & Gmail tách biệt)
+   ========================================================================== */
+.email-config-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.email-config-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.email-config-head h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.channel-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.channel-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.channel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.channel-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2.5px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.channel-badge.zalo {
+  background: rgba(0, 104, 255, 0.13);
+  color: var(--zalo-blue);
+  border: 1px solid rgba(0, 104, 255, 0.24);
+}
+
+.channel-badge.gmail {
+  background: rgba(234, 67, 53, 0.12);
+  color: #c5221f;
+  border: 1px solid rgba(234, 67, 53, 0.24);
+}
+
+.email-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.25s var(--ease-liquid);
+}
+
+.email-status-badge.active {
+  background: rgba(52, 199, 89, 0.15);
+  color: var(--safe-green);
+  border-color: rgba(52, 199, 89, 0.32);
+}
+
+.email-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.clean-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.25s var(--ease-liquid);
+}
+
+.clean-input::placeholder {
+  color: #94a3b8;
+}
+
+.clean-input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3.5px rgba(0, 122, 255, 0.16);
+}
+
+.email-hint {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  line-height: 1.45;
+}
+
+.email-hint b {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Thẻ 3: Lịch sử sự cố & Nhật ký
+   ========================================================================== */
+.events-card {
+  padding: 18px 20px;
+}
+
+.events-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.events-head h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.events-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.text-action-btn {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: all 0.2s var(--ease-liquid);
+}
+
+.text-action-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+}
+
+.event-list {
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
+}
+
+.event-list::-webkit-scrollbar { width: 5px; }
+.event-list::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
+
+.empty-log {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+  padding: 26px 0;
+  text-align: center;
+}
+
+.event-item {
+  display: grid;
+  grid-template-columns: 7px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8.5px 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  animation: fadeSlideIn 0.3s var(--ease-liquid);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.event-item i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--apple-blue);
+}
+
+.event-item.fall i {
+  background: var(--danger-red);
+}
+
+.event-item span {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thẻ sự cố té ngã có ảnh chụp khoảnh khắc */
+.fall-history-card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 15px;
+  background: linear-gradient(155deg, rgba(255, 235, 235, 0.78), rgba(255, 255, 255, 0.65));
+  border: 1px solid rgba(255, 59, 48, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(255, 59, 48, 0.08);
+  animation: fadeSlideIn 0.35s var(--ease-liquid);
+  transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s var(--ease-liquid);
+}
+
+.fall-history-card:hover {
+  transform: translateY(-1.5px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 18px rgba(255, 59, 48, 0.14);
+}
+
+.fall-thumb-wrap {
+  position: relative;
+  width: 96px;
+  height: 62px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: #0f172a;
+  cursor: pointer;
+}
+
+.fall-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s var(--ease-liquid);
+}
+
+.fall-thumb-wrap:hover img {
+  transform: scale(1.06);
+}
+
+.fall-thumb-zoom {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.fall-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.fall-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.fall-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--danger-deep);
+}
+
+.fall-card-clock {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fall-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta-chip.video-chip {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--apple-blue-deep);
+  border-color: rgba(0, 122, 255, 0.24);
+}
+
+.meta-chip.mail-sent-chip {
+  background: rgba(52, 199, 89, 0.14);
+  color: var(--safe-green);
+  border-color: rgba(52, 199, 89, 0.28);
+}
+
+.meta-chip.zalo-sent-chip {
+  background: rgba(0, 104, 255, 0.12);
+  color: var(--zalo-blue);
+  border-color: rgba(0, 104, 255, 0.26);
+}
+
+/* ==========================================================================
+   Modal Lightbox xem ảnh chi tiết & Modal Thêm Camera RTSP
+   ========================================================================== */
+.snapshot-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.snapshot-modal[hidden] {
+  display: none !important;
+}
+
+.snapshot-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+.snapshot-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(680px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 20px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px #ffffff,
+    0 28px 60px -12px rgba(15, 23, 42, 0.25);
+  animation: appleFadeSlide 0.25s var(--ease-liquid);
+}
+
+.modal-dialog-sm {
+  width: min(460px, 94vw);
+}
+
+.snapshot-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.snapshot-modal-head h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: all 0.2s var(--ease-bounce);
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 59, 48, 0.14);
+  color: var(--danger-deep);
+  transform: scale(1.06);
+}
+
+.snapshot-modal-body img {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.snapshot-modal-body img[hidden] {
+  display: none !important;
+}
+
+.snapshot-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.snapshot-meta-box {
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.snapshot-meta-box small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+
+.snapshot-meta-box strong {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.rtsp-form {
+  display: grid;
+  gap: 12px;
+}
+
+.form-field {
+  display: grid;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modal-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Toast thông báo nổi kiểu iOS
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+}
+
+.toast-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+  animation: appleFadeSlide 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-pill.toast-success {
+  background: rgba(20, 83, 45, 0.88);
+  border-color: rgba(74, 222, 128, 0.42);
+}
+
+.toast-pill.toast-error {
+  background: rgba(185, 28, 28, 0.90);
+  border-color: rgba(252, 165, 165, 0.45);
+}
+
+.toast-pill.toast-out {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+}
+
+/* ==========================================================================
+   Footer & Utility
+   ========================================================================== */
+.clean-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 18px;
+  background: var(--glass-thin);
+  backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(var(--sat-glass));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Responsive Tablet (<= 1060px)
+   ========================================================================== */
+@media (max-width: 1060px) {
+  .sidebar-toggle-btn { display: none !important; }
+  .dashboard { grid-template-columns: 1fr; }
+  .dashboard.sidebar-collapsed .side-panel { display: grid !important; }
+  .side-panel { display: grid; grid-template-columns: 1fr 1fr; }
+  .events-card { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
+   Responsive Mobile (<= 768px) — Tối ưu chống đè nút & Chạm cảm ứng
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --blur-regular: 20px;
+    --blur-thin: 12px;
+  }
+
+  .label-desktop { display: none !important; }
+  .label-mobile { display: inline !important; }
+
+  .app-shell {
+    width: 100%;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(20px, env(safe-area-inset-bottom));
+  }
+
+  /* 1. Topbar gọn gàng, căn đều 100% chiều ngang */
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .brand-subtitle {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .server-chip {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 12px;
+  }
+
+  /* 2. Bố cục 1 cột đồng nhất */
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .side-panel,
+  .dashboard.sidebar-collapsed .side-panel {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .surface-card {
+    border-radius: 20px;
+  }
+
+  .camera-card,
+  .status-card,
+  .email-config-card,
+  .events-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  /* 3. Header khung camera + 2 dropdown chia đúng 2 cột đều nhau */
+  .card-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .card-head h2 {
+    font-size: 16px;
+  }
+
+  .camera-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .custom-select-wrap select {
+    width: 100%;
+    min-height: 40px;
+    font-size: 12.5px;
+    padding: 8px 28px 8px 10px;
+  }
+
+  /* 4. Thanh trượt Apple 3 tab gọn trên mobile */
+  .mode-switcher,
+  .mode-switcher.apple-segmented {
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  .mode-slider-thumb {
+    border-radius: 10px;
+  }
+
+  .mode-tab {
+    padding: 9px 6px;
+    gap: 5px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .mode-tab .tab-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 5. Thanh nhập mã phòng & Dải ô camera trên mobile */
+  .remote-bar {
+    padding: 10px;
+    border-radius: 15px;
+  }
+
+  .phone-publish-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stream-id-group {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .stream-id-group .btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .remote-gallery-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .remote-gallery-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .remote-gallery-actions .btn {
+    min-height: 38px;
+  }
+
+  .camera-tile-strip {
+    grid-template-columns: 1fr;
+  }
+
+  /* 6. Khung video & thanh nút nổi không bao giờ đè lên nhau */
+  .video-stage {
+    aspect-ratio: 4 / 3;
+    min-height: 240px;
+    border-radius: 15px;
+  }
+
+  .placeholder-box {
+    padding: 18px 16px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .camera-icon {
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+
+  .placeholder-box h3 {
+    font-size: 14.5px;
+  }
+
+  .placeholder-box p {
+    font-size: 12px;
+  }
+
+  .stage-overlay-bar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .live-room-pill,
+  .compact-telemetry-pill {
+    padding: 5px 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  /* Ẩn chữ trên các nút nổi để thành nút kính vuông gọn 36x36px */
+  .stage-glass-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 11px;
+  }
+
+  .stage-glass-btn .btn-short-text {
+    display: none;
+  }
+
+  /* Đẩy cảnh báo đỏ xuống cạnh dưới video để tuyệt đối không đè vào thanh nút nổi ở trên */
+  .fall-flash,
+  .stage-overlay-bar:not([hidden]) ~ .fall-flash {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    max-width: none;
+    width: auto;
+    white-space: normal;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    border-radius: 14px;
+  }
+
+  .fall-flash.visible {
+    animation: liquidAlertPulseMobile 0.85s var(--ease-liquid) infinite alternate;
+  }
+
+  /* 7. Cụm điều khiển: Lưới 2 cột nút thao tác + Lưới 3 cột công tắc thông báo */
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .controls-left {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .controls-left .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  #startButton:has(+ #uploadButton[hidden]) {
+    grid-column: 1 / -1;
+  }
+
+  .toggles-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .switch-pill {
+    width: 100%;
+    min-height: 42px;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 13px;
+  }
+
+  .toggle-slider {
+    width: 30px;
+    height: 18px;
+  }
+
+  .toggle-slider::before {
+    width: 14px;
+    height: 14px;
+  }
+
+  .switch-pill input:checked + .toggle-slider::before {
+    transform: translate3d(12px, 0, 0);
+  }
+
+  .toggle-text {
+    font-size: 11.5px;
+  }
+
+  /* 8. Email input + Footer gọn gàng */
+  .clean-input {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  .email-input-row .btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .clean-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 12px;
+    padding: 12px 14px;
+  }
+
+  /* 9. Chế độ Phát Camera Tập Trung trên Điện Thoại */
+  body.mode-phone-view #sidePanel,
+  body.mode-phone-view #cleanFooter,
+  body.mode-phone-view .brand-subtitle,
+  body.mode-phone-view #cameraCardHead > div:first-child {
+    display: none !important;
+  }
+
+  body.mode-phone-view .video-stage {
+    aspect-ratio: 3 / 4;
+    min-height: 46dvh;
+  }
+
+  body.is-broadcasting .app-shell {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.is-broadcasting #appTopbar,
+  body.is-broadcasting #modeSwitcher,
+  body.is-broadcasting #remoteStreamBar,
+  body.is-broadcasting #cameraCardHead,
+  body.is-broadcasting #togglesGroup,
+  body.is-broadcasting #resetButton {
+    display: none !important;
+  }
+
+  body.is-broadcasting #cameraCard {
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  body.is-broadcasting .video-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  body.is-broadcasting .controls-left {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  body.is-broadcasting #startButton:has(+ #uploadButton[hidden]) {
+    grid-column: auto;
+  }
+
+  body.is-broadcasting #stopButton {
+    background: linear-gradient(180deg, #ff453a 0%, #d70015 100%);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 18px rgba(255, 59, 48, 0.38);
+  }
+}
+
+@media (max-width: 380px) {
+  .toggles-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes liquidAlertPulseMobile {
+  0% { transform: scale(0.985); }
+  100% { transform: scale(1.015); }
+}
+
+/* ==========================================================================
+   Chế độ Xoay Ngang Toàn Màn Hình (Sửa lỗi containing-block của backdrop-filter)
+   ========================================================================== */
+body.is-rotated-landscape {
+  overflow: hidden;
+}
+
+body.is-rotated-landscape #cameraCard.surface-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  isolation: auto !important;
+}
+
+body.is-rotated-landscape #videoStage .stage-overlay-bar {
+  top: max(12px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+}
+
+body.is-rotated-landscape #videoStage .stage-glass-btn {
+  width: auto;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+}
+
+body.is-rotated-landscape #videoStage .stage-glass-btn .btn-short-text {
+  display: inline;
+}
+
+@media (orientation: portrait) {
+  body.is-rotated-landscape #videoStage {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 100vh !important;
+    width: 100dvh !important;
+    height: 100vw !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+    transform-origin: center center !important;
+    z-index: 9999 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: #000000 !important;
+  }
+}
+
+@media (orientation: landscape) {
+  body.is-rotated-landscape #videoStage {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    transform: none !important;
+    z-index: 9999 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: #000000 !important;
+  }
+}
+
+/* Hỗ trợ thêm Fullscreen API chuẩn trên Android Chrome / Desktop */
+.video-stage:fullscreen,
+.video-stage:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background: #000000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .fall-flash,
+  .pulse-dot,
+  .live-rec-dot,
+  .event-item,
+  .fall-history-card,
+  .panel-animate,
+  .toast-pill,
+  .snapshot-modal-dialog,
+  .camera-tile.is-alert-fall {
+    animation: none !important;
+  }
+  .btn,
+  #probabilityFill,
+  .surface-card,
+  .toggle-slider,
+  .toggle-slider::before,
+  .fall-thumb-wrap img,
+  .mode-tab,
+  .mode-slider-thumb,
+  .stage-glass-btn,
+  .camera-tile,
+  .tile-delete-btn,
+  .compact-telemetry-pill {
+    transition: none !important;
+  }
+}
